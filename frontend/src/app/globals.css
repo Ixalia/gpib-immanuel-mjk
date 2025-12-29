@@ -1,0 +1,43 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-inter);
+  --font-serif: var(--font-playfair);
+  --font-article: var(--font-merriweather);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+/* Christmas Theme */
+.theme-christmas {
+  --background: #fffdfd;
+  /* Snow white */
+  --foreground: #165b33;
+  /* Dark green */
+}
+
+@media (prefers-color-scheme: dark) {
+  .theme-christmas {
+    --background: #0b1d0b;
+    /* Very dark green */
+    --foreground: #f8b229;
+    /* Gold/Yellow text */
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+}
