@@ -136,6 +136,23 @@ export default defineType({
             ]
         }),
 
+
+        // --- DOKUMEN ---
+        defineField({
+            name: 'tataIbadahFile',
+            title: 'File Tata Ibadah (PDF)',
+            description: 'Unggah file PDF Tata Ibadah yang dapat diunduh jemaat.',
+            type: 'file',
+            options: { accept: '.pdf' }
+        }),
+        defineField({
+            name: 'wartaJemaatFile',
+            title: 'File Warta Jemaat (PDF)',
+            description: 'Unggah file PDF Warta Jemaat yang dapat diunduh jemaat.',
+            type: 'file',
+            options: { accept: '.pdf' }
+        }),
+
         // --- TATA IBADAH (SONGS) ---
         defineField({
             name: 'tataIbadah',
@@ -145,7 +162,7 @@ export default defineType({
                 {
                     type: 'object',
                     fields: [
-                        defineField({ name: 'title', title: 'Judul / Bagian', type: 'string', initialValue: 'Nyanyian' }),
+                        defineField({ name: 'title', title: 'Judul / Bagian', type: 'string', initialValue: '' }),
                         defineField({ name: 'content', title: 'Isi / Lagu', type: 'string' })
                     ],
                     preview: {

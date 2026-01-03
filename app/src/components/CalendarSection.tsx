@@ -15,6 +15,8 @@ type CalendarEvent = {
     liturgicalName?: string;
     location?: string;
     description?: string;
+    tataIbadahFile?: string;
+    wartaJemaatFile?: string;
     tataIbadah?: { title: string; content: string }[];
     roster?: {
         isGuestPreacher?: boolean;
@@ -271,6 +273,42 @@ export default function CalendarSection({ events }: { events: CalendarEvent[] })
                                         </div>
                                     </div>
                                 </div>
+
+                                {/* Middle Column: Documents */}
+                                {(selectedEvent.tataIbadahFile || selectedEvent.wartaJemaatFile) && (
+                                    <div className="w-full md:w-64 shrink-0 flex flex-col gap-4 self-start">
+                                        <h3 className="font-serif font-bold text-xl mb-2 border-b border-gray-200 pb-3 flex items-center md:hidden">
+                                            <span className="w-2 h-8 bg-[#D4AF37] mr-3 rounded-sm"></span>
+                                            Dokumen
+                                        </h3>
+
+                                        {selectedEvent.tataIbadahFile && (
+                                            <a
+                                                href={`${selectedEvent.tataIbadahFile}?dl=`}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                className="flex flex-col items-center justify-center p-4 bg-gray-50 border border-gray-200 rounded-xl hover:bg-[#D4AF37] hover:text-white hover:border-[#D4AF37] transition-all group group-hover:shadow-lg text-center h-32"
+                                            >
+                                                <svg className="w-8 h-8 mb-2 text-gray-400 group-hover:text-white transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
+                                                <span className="font-bold text-sm uppercase tracking-wide">Unduh Tata Ibadah</span>
+                                                <span className="text-[10px] opacity-60 mt-1 uppercase font-bold tracking-widest">PDF Document</span>
+                                            </a>
+                                        )}
+
+                                        {selectedEvent.wartaJemaatFile && (
+                                            <a
+                                                href={`${selectedEvent.wartaJemaatFile}?dl=`}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                className="flex flex-col items-center justify-center p-4 bg-gray-50 border border-gray-200 rounded-xl hover:bg-[#D4AF37] hover:text-white hover:border-[#D4AF37] transition-all group group-hover:shadow-lg text-center h-32"
+                                            >
+                                                <svg className="w-8 h-8 mb-2 text-gray-400 group-hover:text-white transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z" /></svg>
+                                                <span className="font-bold text-sm uppercase tracking-wide">Unduh Warta Jemaat</span>
+                                                <span className="text-[10px] opacity-60 mt-1 uppercase font-bold tracking-widest">PDF Document</span>
+                                            </a>
+                                        )}
+                                    </div>
+                                )}
 
                                 {/* Right Column: Liturgy */}
                                 <div className="flex-1 bg-gray-50 p-6 rounded-xl border border-gray-100">

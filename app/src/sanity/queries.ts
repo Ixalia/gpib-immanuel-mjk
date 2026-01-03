@@ -105,6 +105,8 @@ export const CALENDAR_EVENTS_QUERY = defineQuery(`*[_type == "calendarEvent"] | 
   liturgicalName,
   location,
   description,
+  "tataIbadahFile": tataIbadahFile.asset->url,
+  "wartaJemaatFile": wartaJemaatFile.asset->url,
   tataIbadah,
   roster{
     isGuestPreacher,

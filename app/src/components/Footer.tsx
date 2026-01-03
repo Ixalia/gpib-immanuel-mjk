@@ -54,7 +54,7 @@ export default function Footer({ data }: FooterProps) {
                 </div>
             </div>
             <div className="container mx-auto px-6 mt-12 pt-8 border-t border-gray-800 text-xs text-gray-500 flex justify-between">
-                <p>&copy; 2025 GPIB Immanuel. Powered and secured by Faith.</p>
+                <p>&copy; 2026 GPIB Immanuel. Pengembangan dan Pemeliharaan oleh Komisi Multimedia.</p>
                 <div className="space-x-4">
                     <span>Terms & Conditions</span>
                     <span>Privacy Policy</span>
