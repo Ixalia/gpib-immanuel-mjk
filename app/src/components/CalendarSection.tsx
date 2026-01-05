@@ -18,6 +18,7 @@ type CalendarEvent = {
     tataIbadahFile?: string;
     wartaJemaatFile?: string;
     tataIbadah?: { title: string; content: string }[];
+    urutanIbadah?: { nomor: number; uraian: string; referensi: string }[];
     roster?: {
         isGuestPreacher?: boolean;
         guestPreacherName?: string;
@@ -44,13 +45,20 @@ export default function CalendarSection({ events }: { events: CalendarEvent[] })
         end: monthEnd
     });
 
+
+    const parseEventDate = (dateStr: string) => {
+        // Remove " WIB", " WITA", " WIT" if present to avoid parse errors
+        const cleanStr = dateStr.replace(/\s*WI[BTA]\s*/i, '').trim();
+        return parseISO(cleanStr);
+    };
+
     const getEventsForDay = (day: Date) => {
-        return events.filter(event => isSameDay(parseISO(event.date), day));
+        return events.filter(event => isSameDay(parseEventDate(event.date), day));
     };
 
     const upcomingEvents = events
-        .filter(event => isAfter(parseISO(event.date), new Date()))
-        .sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime())
+        .filter(event => isAfter(parseEventDate(event.date), new Date()))
+        .sort((a, b) => parseEventDate(a.date).getTime() - parseEventDate(b.date).getTime())
         .slice(0, 3);
 
     return (
@@ -104,17 +112,22 @@ export default function CalendarSection({ events }: { events: CalendarEvent[] })
                                     >
                                         <span className={`text-sm font-bold mb-1 ${isToday ? 'text-[#D4AF37]' : ''}`}>{format(day, "d")}</span>
                                         <div className="flex flex-col gap-1 w-full">
-                                            {dayEvents.map((evt, i) => (
+                                            {dayEvents.slice(0, 2).map((evt, i) => (
                                                 <button
                                                     key={i}
                                                     onClick={() => setSelectedEvent(evt)}
                                                     className="w-full text-left"
                                                 >
-                                                    <div className="text-[10px] leading-tight bg-gray-900 text-white px-1.5 py-1 rounded-sm truncate opacity-90 hover:opacity-100 hover:bg-[#D4AF37] transition-colors">
+                                                    <div className={`text-[10px] leading-tight px-1.5 py-1 rounded-sm truncate opacity-90 hover:opacity-100 transition-colors ${evt.category.includes('Ibadah') ? 'bg-[#D4AF37] text-white' : 'bg-gray-900 text-white hover:bg-[#D4AF37]'}`}>
                                                         {evt.title}
                                                     </div>
                                                 </button>
                                             ))}
+                                            {dayEvents.length > 2 && (
+                                                <Link href="/jadwal-ibadah" className="text-[10px] font-bold text-gray-400 hover:text-[#D4AF37] px-1 mt-1 block">
+                                                    + Lihat Selengkapnya
+                                                </Link>
+                                            )}
                                         </div>
                                     </div>
                                 );
@@ -135,15 +148,15 @@ export default function CalendarSection({ events }: { events: CalendarEvent[] })
                                         <button key={i} onClick={() => setSelectedEvent(evt)} className="group block text-left w-full border-b border-gray-800 last:border-0 pb-4 last:pb-0">
                                             <div className="flex items-start space-x-3">
                                                 <div className="shrink-0 w-12 text-center bg-white/10 rounded-md p-1 group-hover:bg-[#D4AF37] transition-colors">
-                                                    <span className="block text-xs uppercase opacity-70">{format(parseISO(evt.date), "MMM", { locale: id })}</span>
-                                                    <span className="block text-lg font-bold leading-none">{format(parseISO(evt.date), "dd")}</span>
+                                                    <span className="block text-xs uppercase opacity-70">{format(parseEventDate(evt.date), "MMM", { locale: id })}</span>
+                                                    <span className="block text-lg font-bold leading-none">{format(parseEventDate(evt.date), "dd")}</span>
                                                 </div>
                                                 <div>
                                                     <h4 className="font-bold text-sm group-hover:text-[#D4AF37] transition-colors line-clamp-2">{evt.title}</h4>
                                                     {evt.liturgicalName && (
                                                         <span className="text-[10px] uppercase font-bold text-[#D4AF37] block mt-0.5">{evt.liturgicalName}</span>
                                                     )}
-                                                    <span className="text-xs text-gray-400 mt-1 block">{format(parseISO(evt.date), "EEEE, HH:mm", { locale: id })} WIB</span>
+                                                    <span className="text-xs text-gray-400 mt-1 block">{format(parseEventDate(evt.date), "EEEE, HH:mm", { locale: id })} WIB</span>
                                                 </div>
                                             </div>
                                         </button>
@@ -182,7 +195,7 @@ export default function CalendarSection({ events }: { events: CalendarEvent[] })
                                 <h2 className="text-3xl md:text-5xl font-serif font-bold mb-4">{selectedEvent.title}</h2>
                                 <p className="text-gray-500 text-lg flex items-center justify-center gap-2">
                                     <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
-                                    {format(parseISO(selectedEvent.date), "EEEE, d MMMM yyyy - HH:mm", { locale: id })} WIB
+                                    {format(parseEventDate(selectedEvent.date), "EEEE, d MMMM yyyy - HH:mm", { locale: id })} WIB
                                 </p>
                                 {selectedEvent.location && (
                                     <p className="text-gray-500 text-lg flex items-center justify-center gap-2 mt-1">
@@ -317,9 +330,9 @@ export default function CalendarSection({ events }: { events: CalendarEvent[] })
                                         Pembacaan & Lagu
                                     </h3>
 
-                                    {selectedEvent.tataIbadah && selectedEvent.tataIbadah.length > 0 ? (
+                                    {(selectedEvent.tataIbadah || selectedEvent.urutanIbadah) ? (
                                         <div className="space-y-4">
-                                            {selectedEvent.tataIbadah.map((item, idx) => (
+                                            {(selectedEvent.tataIbadah || selectedEvent.urutanIbadah?.map(item => ({ title: item.uraian, content: item.referensi })))?.map((item, idx) => (
                                                 <div key={idx} className="flex gap-4">
                                                     <div className="w-6 h-6 bg-gray-200 rounded-full flex items-center justify-center text-[10px] font-bold text-gray-600 shrink-0 mt-0.5">
                                                         {idx + 1}
