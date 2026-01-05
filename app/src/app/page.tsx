@@ -33,7 +33,7 @@ export default async function Home() {
       <EventSection events={wartaData} />
 
       {/* Calendar Section */}
-      <CalendarSection events={calendarData || []} />
+      <CalendarSection events={[...(calendarData?.events || []), ...(calendarData?.worships || [])]} />
 
       <WelcomeSection data={welcomeData} />
       <FeatureCards cards={cardsData} />

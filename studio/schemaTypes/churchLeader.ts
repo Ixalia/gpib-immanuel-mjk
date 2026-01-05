@@ -6,9 +6,10 @@ export default defineType({
     type: 'document',
     fields: [
         defineField({
-            name: 'namaLengkap',
-            title: 'Nama Lengkap',
-            type: 'string',
+            name: 'person',
+            title: 'Personil (Dari Data Jemaat)',
+            type: 'reference',
+            to: [{ type: 'jemaat' }],
             validation: R => R.required()
         }),
         defineField({
@@ -31,19 +32,16 @@ export default defineType({
             type: 'string'
         }),
         defineField({
-            name: 'biografiSingkat',
-            title: 'Biografi Singkat',
-            type: 'text'
-        }),
-        defineField({
-            name: 'foto',
-            title: 'Foto',
-            type: 'image'
-        }),
-        defineField({
             name: 'urutanTampil',
             title: 'Urutan Tampil',
             type: 'number'
         })
-    ]
+    ],
+    preview: {
+        select: {
+            title: 'person.namaLengkap',
+            subtitle: 'jabatan',
+            media: 'person.foto'
+        }
+    }
 })

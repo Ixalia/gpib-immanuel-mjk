@@ -15,11 +15,10 @@ export const CHURCH_PROFILE_QUERY = defineQuery(`*[_type == "churchProfile"][0]{
 }`);
 
 export const CHURCH_LEADERS_QUERY = defineQuery(`*[_type == "churchLeader"] | order(urutanTampil asc){
-  name,
+  "name": person->namaLengkap,
   jabatan,
   periodePelayanan,
-  biografiSingkat,
-  "fotoUrl": foto.asset->url
+  "fotoUrl": person->foto.asset->url
 }`);
 
 export const JADWAL_IBADAH_QUERY = defineQuery(`*[_type == "jadwalIbadah" && aktif == true]{
@@ -97,27 +96,37 @@ export const UNIT_PROFILE_QUERY = defineQuery(`*[_type == "unitProfile" && slug.
   ctaButtonText
 }`);
 
-export const CALENDAR_EVENTS_QUERY = defineQuery(`*[_type == "calendarEvent"] | order(date asc){
-  title,
-  "slug": slug.current,
-  date,
-  category,
-  liturgicalName,
-  location,
-  description,
-  "tataIbadahFile": tataIbadahFile.asset->url,
-  "wartaJemaatFile": wartaJemaatFile.asset->url,
-  tataIbadah,
-  roster{
-    isGuestPreacher,
-    guestPreacherName,
-    seragam,
-    preacherRef->{namaLengkap, "foto": foto.asset->url},
-    liturgos->{namaLengkap, "foto": foto.asset->url},
-    pianis->{namaLengkap, "foto": foto.asset->url},
-    others[]{
-        role,
-        person->{namaLengkap, "foto": foto.asset->url}
+export const CALENDAR_EVENTS_QUERY = defineQuery(`{
+  "events": *[_type == "calendarEvent"] {
+    title,
+    "slug": slug.current,
+    date,
+    category,
+    location,
+    description
+  },
+  "worships": *[_type == "wartaIbadah"] {
+    "title": "Ibadah " + minggu,
+    "slug": "ibadah-" + tanggal, 
+    "date": tanggal + "T" + waktu, 
+    "category": "Ibadah Minggu", 
+    "liturgicalName": tahunGerejawi,
+    "location": "Gedung Gereja",
+    "createdAt": _createdAt,
+    "tataIbadahFile": tataIbadahFile.asset->url,
+    "wartaJemaatFile": wartaJemaatFile.asset->url,
+    urutanIbadah,
+    roster{
+        isGuestPreacher,
+        guestPreacherName,
+        seragam,
+        preacherRef->{namaLengkap, "foto": foto.asset->url},
+        liturgos->{namaLengkap, "foto": foto.asset->url},
+        pianis->{namaLengkap, "foto": foto.asset->url},
+        others[]{
+            role,
+            person->{namaLengkap, "foto": foto.asset->url}
+        }
     }
   }
 }`);
